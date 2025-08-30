@@ -587,7 +587,19 @@
   // =========== helpers & init ===========
   function scrollToSection(id){
     const el = document.getElementById(id);
-    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    if(el) el.scrollIntoView({behavior:'smimport { View, Text } from 'react-native'
+    import React from 'react'
+    
+    type Props = {}
+    
+    const New = (props: Props) => {
+      return (
+        <View>
+          <Text>New</Text>
+        </View>
+      )
+    }
+    export default Newooth', block:'start'});
   }
 
   // keyboard accessibility: Esc to close modal/drawer
@@ -705,21 +717,5 @@ app.use("/api/checkout", require("./routes/checkout"));
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <button id="paystack-button">Pay with Paystack</button>
-
-    <script src="https://js.paystack.co/v1/inline.js"></script>
-    <script>
-      document.getElementById('paystack-button').addEventListener('click', payWithPaystack);
-</script>
-    
 </body>
 </html>
