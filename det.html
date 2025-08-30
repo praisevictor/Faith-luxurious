@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wonder Sales - Bags, Honey & Perfume</title>
+  <style>
+    /* RESET */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7, #ffecd2, #fcb69f);
+      background-size: 400% 400%;
+      animation: bgGradient 15s ease infinite;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    @keyframes bgGradient {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 30px;
+      backdrop-filter: blur(15px);
+      background: rgba(255,255,255,0.3);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      z-index: 1000;
+    }
+    nav h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(to right, #ff0080, #7928ca);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px rgba(255,0,128,0.4); }
+      to { text-shadow: 0 0 20px rgba(121,40,202,0.7); }
+    }
+    nav ul {
+      display: flex; gap: 25px; list-style: none;
+    }
+    nav ul li button {
+      background: none; border: none; cursor: pointer;
+      font-size: 1rem; font-weight: bold;
+      color: #222; transition: 0.4s;
+      position: relative;
+    }
+    nav ul li button.active,
+    nav ul li button:hover {
+      color: #ff0080;
+    }
+    nav ul li button.active::after {
+      content: ""; position: absolute; left: 0; bottom: -5px;
+      width: 100%; height: 3px; border-radius: 5px;
+      background: linear-gradient(90deg, #ff0080, #ffae00);
+      animation: slide 1s infinite alternate;
+    }
+    @keyframes slide {
+      from { transform: scaleX(0.5);}
+      to { transform: scaleX(1);}
+    }
+
+    /* HERO */
+    .hero {
+      padding-top: 100px;
+      text-align: center;
+      padding: 100px 20px 50px;
+    }
+    .hero h2 {
+      font-size: 2.8rem; margin-bottom: 20px;
+      color: #fff; text-shadow: 0 0 20px rgba(0,0,0,0.3);
+      animation: fadeIn 2s ease;
+    }
+    .hero p {
+      font-size: 1.2rem; color: #fff; margin-bottom: 30px;
+      animation: fadeInUp 2s ease;
+    }
+    .btn {
+      padding: 12px 30px;
+      background: linear-gradient(135deg, #ff0080, #ffae00);
+      color: #fff; border-radius: 30px;
+      text-decoration: none; font-weight: bold;
+      box-shadow: 0 8px 20px rgba(255,0,128,0.5);
+      transition: 0.3s;
+    }
+    .btn:hover { transform: scale(1.1) rotate(-2deg); }
+
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes fadeInUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+    /* PRODUCTS */
+    .products {
+      padding: 50px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      color: #fff;
+      transform: scale(0.95);
+      opacity: 0;
+      animation: cardFade 1s forwards;
+    }
+    @keyframes cardFade {
+      to { transform: scale(1); opacity: 1; }
+    }
+    .card img {
+      width: 100%; border-radius: 15px; margin-bottom: 15px;
+      transition: 0.4s;
+    }
+    .card:hover img { transform: scale(1.1) rotate(2deg); }
+    .card h3 {
+      margin-bottom: 8px; font-size: 1.2rem;
+      background: linear-gradient(90deg, #ffae00, #ff0080);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* FEATURES */
+    .features {
+      display: flex; flex-wrap: wrap;
+      justify-content: center; gap: 20px;
+      padding: 60px 20px;
+    }
+    .feature {
+      flex: 1 1 250px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      color: #fff; text-align: center;
+      transition: 0.4s;
+    }
+    .feature:hover {
+      transform: translateY(-10px) scale(1.05);
+      background: rgba(255,255,255,0.5);
+    }
+
+    /* FOOTER */
+    footer {
+      background: rgba(0,0,0,0.8);
+      color: #ddd;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero h2 { font-size: 2rem; }
+      .hero p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>Wonder Sales</h1>
+    <ul>
+      <li><button class="active" onclick="showCategory('bags')">Bags</button></li>
+      <li><button onclick="showCategory('honey')">Honey</button></li>
+      <li><button onclick="showCategory('perfume')">Perfumes</button></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2 id="hero-title">✨ Elegant Bags ✨</h2>
+    <p id="hero-desc">Discover premium, stylish, and durable bags crafted for modern lifestyles.</p>
+    <a href="#" class="btn">Shop Now</a>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="product-grid"></section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="feature"><h4>🌟 Premium Quality</h4><p>Finest materials for durability and elegance.</p></div>
+    <div class="feature"><h4>🍯 100% Natural</h4><p>Organic, raw, chemical-free honey.</p></div>
+    <div class="feature"><h4>🌸 Long-lasting Scents</h4><p>Fragrances that stay fresh all day long.</p></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; <span id="year"></span> Wonder Sales. All Rights Reserved.</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const categories = {
+      bags: {
+        title: "✨ Elegant Bags ✨",
+        desc: "Discover premium, stylish, and durable bags crafted for modern lifestyles.",
+        items: [
+          { name: "Leather Handbag", img: "https://source.unsplash.com/400x300/?handbag" },
+          { name: "Backpack", img: "https://source.unsplash.com/400x300/?backpack" },
+          { name: "Travel Bag", img: "https://source.unsplash.com/400x300/?travel,bag" }
+        ]
+      },
+      honey: {
+        title: "🍯 Pure Honey 🍯",
+        desc: "100% organic honey sourced directly from trusted beekeepers.",
+        items: [
+          { name: "Wildflower Honey", img: "https://source.unsplash.com/400x300/?honey,jar" },
+          { name: "Organic Honey", img: "https://source.unsplash.com/400x300/?organic,honey" },
+          { name: "Honeycomb", img: "https://source.unsplash.com/400x300/?honeycomb" }
+        ]
+      },
+      perfume: {
+        title: "🌸 Luxury Perfumes 🌸",
+        desc: "Captivating fragrances that leave a lasting impression.",
+        items: [
+          { name: "Floral Mist", img: "https://source.unsplash.com/400x300/?perfume,floral" },
+          { name: "Woody Scent", img: "https://source.unsplash.com/400x300/?perfume,woody" },
+          { name: "Citrus Bliss", img: "https://source.unsplash.com/400x300/?perfume,citrus" }
+        ]
+      }
+    };
+
+    function showCategory(cat) {
+      const data = categories[cat];
+      document.getElementById("hero-title").innerText = data.title;
+      document.getElementById("hero-desc").innerText = data.desc;
+
+      const grid = document.getElementById("product-grid");
+      grid.innerHTML = "";
+      data.items.forEach((item, i) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.animationDelay = `${i * 0.2}s`; // stagger effect
+        card.innerHTML = `<img src="${item.img}" alt="${item.name}"><h3>${item.name}</h3>`;
+        grid.appendChild(card);
+      });
+
+      // nav active state
+      document.querySelectorAll("nav button").forEach(btn => btn.classList.remove("active"));
+      event.target.classList.add("active");
+    }
+
+    // default load
+    showCategory("bags");
+
+    // dynamic footer year
+    document.getElementById("year").innerText = new Date().getFullYear();
+  </script>
+</body>
+</html>

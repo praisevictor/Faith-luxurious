@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxora - Bags, Honey & Perfume</title>
+  <style>
+    /* RESET */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #fff8f0, #ffe6fa);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 30px;
+      backdrop-filter: blur(15px);
+      background: rgba(255,255,255,0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      z-index: 1000;
+    }
+    nav h1 {
+      font-size: 1.8rem;
+      font-weight: bold;
+      background: linear-gradient(to right, #ff5fa2, #ff9966);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    nav ul {
+      display: flex; gap: 25px; list-style: none;
+    }
+    nav ul li button {
+      background: none; border: none; cursor: pointer;
+      font-size: 1rem; font-weight: bold;
+      color: #444; transition: 0.3s;
+    }
+    nav ul li button.active,
+    nav ul li button:hover { color: #ff5fa2; }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+      padding-top: 80px;
+    }
+    .hero-img {
+      background: url("https://source.unsplash.com/700x800/?luxury,shopping") center/cover no-repeat;
+      position: relative;
+    }
+    .hero-img::after {
+      content: "";
+      position: absolute; top:0; left:0; width:100%; height:100%;
+      background: linear-gradient(to right, rgba(0,0,0,0.4), transparent);
+    }
+    .hero-text {
+      display: flex; flex-direction: column;
+      justify-content: center; padding: 50px;
+      background: #fff8fb;
+    }
+    .hero-text h2 {
+      font-size: 2.5rem; margin-bottom: 20px;
+      color: #222;
+    }
+    .hero-text p {
+      font-size: 1.2rem; margin-bottom: 30px; color: #555;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, #ff5fa2, #ff9966);
+      color: #fff; font-weight: bold;
+      border-radius: 40px; text-decoration: none;
+      transition: 0.3s;
+    }
+    .btn:hover { transform: scale(1.05); }
+
+    /* PRODUCTS */
+    .products {
+      padding: 60px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      text-align: center;
+      padding: 25px;
+      transition: 0.4s;
+      cursor: pointer;
+    }
+    .card img {
+      width: 100%; border-radius: 15px; margin-bottom: 15px;
+    }
+    .card h3 { margin-bottom: 10px; color: #ff5fa2; }
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+    }
+
+    /* FEATURES */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 60px 20px;
+      background: #fff0f6;
+    }
+    .feature {
+      flex: 1 1 250px;
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .feature h4 { margin-bottom: 10px; color: #ff5fa2; }
+
+    /* FOOTER */
+    footer {
+      background: #222;
+      color: #ddd;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-img { height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>Luxora</h1>
+    <ul>
+      <li><button class="active" onclick="showCategory('bags')">Bags</button></li>
+      <li><button onclick="showCategory('honey')">Honey</button></li>
+      <li><button onclick="showCategory('perfume')">Perfumes</button></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-text">
+      <h2 id="hero-title">Elegant Bags</h2>
+      <p id="hero-desc">Discover premium, stylish, and durable bags crafted for modern lifestyles.</p>
+      <a href="#" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="product-grid">
+    <!-- Cards will load dynamically -->
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="feature">
+      <h4>Premium Quality</h4>
+      <p>We source only the finest materials for durability and elegance.</p>
+    </div>
+    <div class="feature">
+      <h4>100% Natural</h4>
+      <p>Our honey is organic, raw, and chemical-free.</p>
+    </div>
+    <div class="feature">
+      <h4>Long-lasting Scents</h4>
+      <p>Fragrances that stay fresh all day long.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; <span id="year"></span> Luxora. All Rights Reserved.</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    const categories = {
+      bags: {
+        title: "Elegant Bags",
+        desc: "Discover premium, stylish, and durable bags crafted for modern lifestyles.",
+        items: [
+          { name: "Leather Handbag", img: "https://source.unsplash.com/400x300/?handbag" },
+          { name: "Backpack", img: "https://source.unsplash.com/400x300/?backpack" },
+          { name: "Travel Bag", img: "https://source.unsplash.com/400x300/?travel,bag" }
+        ]
+      },
+      honey: {
+        title: "Pure Honey",
+        desc: "100% organic honey sourced directly from trusted beekeepers.",
+        items: [
+          { name: "Wildflower Honey", img: "https://source.unsplash.com/400x300/?honey,jar" },
+          { name: "Organic Honey", img: "https://source.unsplash.com/400x300/?organic,honey" },
+          { name: "Honeycomb", img: "https://source.unsplash.com/400x300/?honeycomb" }
+        ]
+      },
+      perfume: {
+        title: "Luxury Perfumes",
+        desc: "Captivating fragrances that leave a lasting impression.",
+        items: [
+          { name: "Floral Mist", img: "https://source.unsplash.com/400x300/?perfume,floral" },
+          { name: "Woody Scent", img: "https://source.unsplash.com/400x300/?perfume,woody" },
+          { name: "Citrus Bliss", img: "https://source.unsplash.com/400x300/?perfume,citrus" }
+        ]
+      }
+    };
+
+    function showCategory(cat) {
+      const data = categories[cat];
+      document.getElementById("hero-title").innerText = data.title;
+      document.getElementById("hero-desc").innerText = data.desc;
+
+      const grid = document.getElementById("product-grid");
+      grid.innerHTML = "";
+      data.items.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<img src=\"${item.img}\" alt=\"${item.name}\"><h3>${item.name}</h3>`;
+        grid.appendChild(card);
+      });
+
+      // update active nav button
+      document.querySelectorAll("nav button").forEach(btn => btn.classList.remove("active"));
+      event.target.classList.add("active");
+    }
+
+    // default load
+    showCategory("bags");
+
+    // year update
+    document.getElementById("year").innerText = new Date().getFullYear();
+  </script>
+</body>
+</html>
